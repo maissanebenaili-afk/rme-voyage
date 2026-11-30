@@ -25,6 +25,8 @@ import { publishRoute, toComputedRoute, useComputedRoute } from "@/lib/routeCont
 import { parseRouteLegs } from "@/lib/routeLegs";
 import { trackFunnelEvent } from "@/lib/partnerTracking";
 import { useHomeText } from "@/lib/LanguageContext";
+import TripSentenceField from "@/components/home/TripSentenceField";
+import type { TripSentence } from "@/lib/tripSentence";
 
 function ferryLabel(legs: unknown): string | undefined {
   const ferries = (parseRouteLegs(legs) ?? []).filter((leg) => leg.kind === "ferry");
@@ -197,6 +199,22 @@ export default function RouteSearch({ header, title, belowHero }: { header?: Rea
     scheduleReset();
   }
 
+  // « Ou décrivez votre voyage » : remplit les champs puis lance le calcul par le
+  // même chemin qu'un lien partagé (un seul calcul, une fois les champs en place).
+  function applySentence(trip: TripSentence) {
+    setOriginCity(null);
+    setDestinationCity(null);
+    publishRoute(null);
+    if (trip.date) setDate(trip.date);
+    if (trip.from === origin && trip.to === destination) {
+      void calculateRoute();
+      return;
+    }
+    pendingSharedRoute.current = { origin: trip.from, destination: trip.to };
+    setOrigin(trip.from);
+    setDestination(trip.to);
+  }
+
   const originFlag = flagFor(origin);
   const destinationFlag = flagFor(destination);
   const showsFerry = transportMode === "car-ferry" || (transportMode === "car" && crossesToMorocco(origin, destination));
@@ -214,9 +232,11 @@ export default function RouteSearch({ header, title, belowHero }: { header?: Rea
         <div className="relative mx-auto max-w-2xl px-5 pb-10 pt-2 sm:pb-14 sm:pt-8">
           {title}
 
+          <TripSentenceField onApply={applySentence} />
+
           <div className="mt-7 grid grid-cols-[minmax(0,1fr)_minmax(3.25rem,7rem)_minmax(0,1fr)] items-end gap-2">
             <div className="min-w-0">
-              <span aria-hidden="true" className="mb-2 block h-7 text-2xl leading-7">{originFlag ?? ""}</span>
+              <span aria-hidden="true" className="mb-3 block h-8 text-2xl leading-8">{originFlag ?? ""}</span>
               <CityAutocomplete
                 variant="journey"
                 label={h.departure}
@@ -234,7 +254,7 @@ export default function RouteSearch({ header, title, belowHero }: { header?: Rea
               <RouteLine mode={transportMode === "flight" ? "flight" : showsFerry ? "car-ferry" : "car"} />
             </div>
             <div className="min-w-0">
-              <span aria-hidden="true" className="mb-2 block h-7 text-right text-2xl leading-7">{destinationFlag ?? ""}</span>
+              <span aria-hidden="true" className="mb-3 block h-8 text-right text-2xl leading-8">{destinationFlag ?? ""}</span>
               <CityAutocomplete
                 variant="journey"
                 align="right"
