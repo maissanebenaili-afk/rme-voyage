@@ -1,6 +1,13 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import TripDecisionEngine from '../components/TripDecisionEngine'
 import { publishRoute, toComputedRoute } from '@/lib/routeContext'
+import { FUEL_PRICE_STALE_MAX_AGE_DAYS } from '@/lib/fuelByCountry'
+import fuelPrices from '../lib/data/fuelPrices.json'
+
+// Un jour après la fin de la période « ancienne » du bulletin en vigueur : la date
+// suit le fichier de données, pour que chaque mise à jour hebdomadaire ne casse pas ce test.
+const DAY_MS = 86_400_000
+const afterExpiry = new Date(Date.parse(`${fuelPrices.observedAt}T10:00:00Z`) + (FUEL_PRICE_STALE_MAX_AGE_DAYS + 1) * DAY_MS).toISOString()
 
 function distanceInput() {
   return screen.getAllByRole('spinbutton')[0] as HTMLInputElement
@@ -84,7 +91,7 @@ describe('Reality Check — fuel by leg and country', () => {
 
   it('falls back to the user price everywhere once the bulletin has expired', () => {
     render(<TripDecisionEngine />)
-    publish('2026-12-01T10:00:00Z')
+    publish(afterExpiry)
 
     expect(document.querySelector('[data-fuel-dataset]')?.getAttribute('data-fuel-dataset')).toBe('expired')
     expect(document.querySelector('tr[data-country="FR"]')?.textContent).toMatch(/votre prix/)
