@@ -1,116 +1,116 @@
 {
   "source": "Commission européenne — Weekly Oil Bulletin, prix moyens nationaux TTC",
   "sourceUrl": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
-  "observedAt": "2026-11-23",
+  "observedAt": "2026-12-07",
   "unit": "EUR/L",
   "prices": {
     "AT": {
-      "petrol95": 1.57,
-      "diesel": 1.986
+      "petrol95": 1.649,
+      "diesel": 1.991
     },
     "BE": {
-      "petrol95": 1.723,
-      "diesel": 2.207
+      "petrol95": 1.699,
+      "diesel": 2.121
     },
     "BG": {
-      "petrol95": 1.484,
-      "diesel": 1.82
+      "petrol95": 1.427,
+      "diesel": 1.758
     },
     "CY": {
-      "petrol95": 1.594,
-      "diesel": 1.963
+      "petrol95": 1.504,
+      "diesel": 1.91
     },
     "CZ": {
-      "petrol95": 1.568,
-      "diesel": 1.775
+      "petrol95": 1.542,
+      "diesel": 1.713
     },
     "DE": {
-      "petrol95": 1.964,
-      "diesel": 2.125
+      "petrol95": 1.933,
+      "diesel": 2.101
     },
     "DK": {
-      "petrol95": 2.364,
-      "diesel": 2.341
+      "petrol95": 2.057,
+      "diesel": 1.967
     },
     "EE": {
-      "petrol95": 1.709,
-      "diesel": 2.001
+      "petrol95": 1.682,
+      "diesel": 1.955
     },
     "ES": {
-      "petrol95": 1.56,
-      "diesel": 1.792
+      "petrol95": 1.463,
+      "diesel": 1.695
     },
     "FI": {
-      "petrol95": 2.006,
-      "diesel": 2.393
+      "petrol95": 2.061,
+      "diesel": 2.472
     },
     "FR": {
-      "petrol95": 2.002,
-      "diesel": 2.098
+      "petrol95": 1.96,
+      "diesel": 2.01
     },
     "GR": {
-      "petrol95": 1.923,
-      "diesel": 1.995
+      "petrol95": 1.881,
+      "diesel": 1.909
     },
     "HR": {
-      "petrol95": 1.615,
-      "diesel": 1.945
+      "petrol95": 1.573,
+      "diesel": 1.839
     },
     "HU": {
-      "petrol95": 1.555,
-      "diesel": 1.86
+      "petrol95": 1.567,
+      "diesel": 1.847
     },
     "IE": {
-      "petrol95": 1.889,
-      "diesel": 2.07
+      "petrol95": 1.772,
+      "diesel": 1.961
     },
     "IT": {
-      "petrol95": 1.942,
-      "diesel": 2.195
+      "petrol95": 1.895,
+      "diesel": 2.171
     },
     "LT": {
-      "petrol95": 1.717,
-      "diesel": 2.154
+      "petrol95": 1.651,
+      "diesel": 2.098
     },
     "LU": {
-      "petrol95": 1.559,
-      "diesel": 1.904
+      "petrol95": 1.604,
+      "diesel": 1.831
     },
     "LV": {
-      "petrol95": 1.719,
-      "diesel": 1.967
+      "petrol95": 1.685,
+      "diesel": 1.896
     },
     "MT": {
       "petrol95": 1.34,
       "diesel": 1.21
     },
     "NL": {
-      "petrol95": 2.104,
-      "diesel": 2.22
+      "petrol95": 2.138,
+      "diesel": 2.15
     },
     "PL": {
-      "petrol95": 1.308,
-      "diesel": 1.626
+      "petrol95": 1.328,
+      "diesel": 1.594
     },
     "PT": {
-      "petrol95": 1.856,
-      "diesel": 2.04
+      "petrol95": 1.843,
+      "diesel": 1.98
     },
     "RO": {
-      "petrol95": 1.694,
-      "diesel": 1.964
+      "petrol95": 1.672,
+      "diesel": 1.912
     },
     "SE": {
-      "petrol95": 1.359,
-      "diesel": 1.814
+      "petrol95": 1.624,
+      "diesel": 2.043
     },
     "SI": {
-      "petrol95": 1.482,
-      "diesel": 1.833
+      "petrol95": 1.409,
+      "diesel": 1.709
     },
     "SK": {
-      "petrol95": 1.571,
-      "diesel": 1.854
+      "petrol95": 1.533,
+      "diesel": 1.802
     }
   }
 }
